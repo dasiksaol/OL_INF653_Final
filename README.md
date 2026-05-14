@@ -11,7 +11,6 @@ A Node.js REST API for browsing events and booking tickets, with JWT-based authe
 - **JWT** authentication
 - **bcryptjs** for password hashing
 - **qrcode** for QR generation (bonus)
-- **nodemailer** for email confirmation (bonus)
 
 ---
 
@@ -69,19 +68,11 @@ JWT_EXPIRES_IN=7d
 PORT=5000
 NODE_ENV=development
 
-# Optional email
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USER=
-EMAIL_PASS=
-EMAIL_FROM=
-```
-
 ---
 
 ## Deployed API
 
-> https://your-project-name.onrender.com
+> https://ol-inf653-final.onrender.com/
 
 ---
 
@@ -170,38 +161,3 @@ Authorization: Bearer <user_token>
 ```
 
 ---
-
-## Seeding an Admin User
-
-MongoDB Atlas doesn't have a UI for setting roles — use this one-time script:
-
-```bash
-node -e "
-require('dotenv').config();
-const mongoose = require('mongoose');
-const User = require('./models/User');
-mongoose.connect(process.env.MONGO_URI).then(async () => {
-  await User.findOneAndUpdate(
-    { email: 'admin@example.com' },
-    { role: 'admin' }
-  );
-  console.log('Role updated');
-  process.exit();
-});
-"
-```
-
-Or register normally then update the role in MongoDB Atlas under the users collection.
-
----
-
-## Deployment (Render)
-
-1. Push your code to GitHub (make sure `.env` is in `.gitignore`)
-2. Go to [render.com](https://render.com) → New → Web Service
-3. Connect your GitHub repo
-4. Set:
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-5. Add all environment variables from `.env` under **Environment**
-6. Deploy — your URL will be `https://your-app-name.onrender.com`

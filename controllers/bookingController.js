@@ -94,15 +94,6 @@ const createBooking = async (req, res, next) => {
       $inc: { bookedSeats: quantity },
     });
 
-    // ── Send confirmation email (bonus — non-blocking) ─────────────────────
-    sendBookingConfirmation({
-      to:         req.user.email,
-      userName:   req.user.name,
-      eventTitle: event.title,
-      quantity,
-      bookingId:  booking._id,
-    }).catch(() => {}); // swallow — email is best-effort
-
     const populated = await booking.populate('event', 'title date time venue');
 
     res.status(201).json({ message: 'Booking confirmed', booking: populated });
